@@ -1,0 +1,35 @@
+{
+  "dadosValidos": {
+    "assunto": "outro",
+    "nome": "Teste Automatizado",
+    "email": "teste.automatizado@exemplo.com",
+    "whatsapp": "11912345678",
+    "mensagem": "Mensagem de teste automatizado. O envio é bloqueado pelo Cypress e não chega à empresa."
+  },
+  "dadosInvalidos": [
+    {
+      "ct": "CT-03",
+      "bug": "BUG-03",
+      "campo": "email",
+      "rotulo": "E-mail",
+      "valor": "a@j",
+      "descricao": "e-mail sem domínio"
+    },
+    {
+      "ct": "CT-04",
+      "bug": "BUG-04",
+      "campo": "whatsapp",
+      "rotulo": "WhatsApp",
+      "valor": "00000000000",
+      "descricao": "WhatsApp com DDD e dígitos inválidos, (00) 00000-0000"
+    },
+    {
+      "ct": "CT-05",
+      "bug": "BUG-05",
+      "campo": "name",
+      "rotulo": "Nome e Sobrenome",
+      "valor": "111",
+      "descricao": "nome só com números"
+    }
+  ]
+}

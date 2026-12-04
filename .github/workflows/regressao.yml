@@ -1,0 +1,40 @@
+name: Regressão (Cypress)
+
+# Roda só quando alguém dispara manualmente (aba Actions > Run workflow).
+# Não roda em push nem em agenda: o alvo é o site em produção de uma empresa real,
+# e os testes não devem gerar acessos automáticos.
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Suíte a executar'
+        required: true
+        default: 'smoke'
+        type: choice
+        options:
+          - smoke
+          - regressao
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Rodar a suíte ${{ inputs.suite }}
+        run: npm run test:${{ inputs.suite }}
+
+      - name: Guardar prints das falhas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore

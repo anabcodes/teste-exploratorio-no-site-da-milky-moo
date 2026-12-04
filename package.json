@@ -1,0 +1,16 @@
+{
+  "name": "milkymoo-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Teste exploratório, bug reports e suíte de regressão automatizada (Cypress) do site milkymoo.com.br",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "npm run test:regressao",
+    "test:smoke": "cypress run --expose grepTags=@smoke,grepFilterSpecs=true",
+    "test:regressao": "cypress run --expose grepTags=@regressao,grepFilterSpecs=true"
+  },
+  "devDependencies": {
+    "@cypress/grep": "^7.0.0",
+    "cypress": "^16.5.0"
+  }
+}

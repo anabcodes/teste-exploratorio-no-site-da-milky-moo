@@ -1,0 +1,22 @@
+# Dependências
+node_modules/
+
+# Saídas do Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.idea/
+
+# Arquivos temporários do Office
+~$*
+*.tmp
+
+# Anotações locais
+agent.md
