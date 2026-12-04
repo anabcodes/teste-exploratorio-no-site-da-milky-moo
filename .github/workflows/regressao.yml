@@ -15,6 +15,10 @@ on:
           - smoke
           - regressao
 
+# O workflow só lê o repositório; nada aqui precisa escrever no GitHub.
+permissions:
+  contents: read
+
 jobs:
   cypress:
     runs-on: ubuntu-latest
@@ -24,9 +28,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
+      # npm ci instala exatamente as versões do package-lock.json (mesmo Cypress em toda execução)
       - name: Instalar dependências
-        run: npm install
+        run: npm ci
 
       - name: Rodar a suíte ${{ inputs.suite }}
         run: npm run test:${{ inputs.suite }}

@@ -40,7 +40,7 @@ Projeto de portfólio de QA. Fiz um teste exploratório no site da Milky Moo, re
 Pré-requisito: [Node.js](https://nodejs.org/) 20 ou superior.
 
 ```bash
-npm install
+npm ci                   # instala as versões exatas do package-lock.json
 npm run cy:open          # abre a interface do Cypress
 npm run test:smoke       # testes mais críticos
 npm run test:regressao   # suíte completa
